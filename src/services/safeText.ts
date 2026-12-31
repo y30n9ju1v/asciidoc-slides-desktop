@@ -11,6 +11,7 @@ const INLINE_TEXT: InlineHandlers<string> = {
   math: (inline) => inline.tex,
   inlineImage: (inline) => inline.alt,
   citation: (inline) => `[${inline.key}]`,
+  indexTerm: (inline) => (inline.visible ? inline.primary : ''),
   footnote: note,
   endnote: note,
   strong: children,
@@ -52,6 +53,7 @@ const BLOCK_TEXT: BlockHandlers<string, string> = {
   image: (block) => block.alt,
   section: (block, indent) =>
     [indent + block.title, blocksToPlainText(block.blocks, indent)].filter(Boolean).join('\n'),
+  discreteHeading: (block, indent) => indent + block.title,
   container: nested,
   formal: nested,
   columns: nested,

@@ -40,7 +40,7 @@ function expandBlock(block: SafeBlock): SafeBlock[] {
       })),
     ];
   }
-  if ('blocks' in block) return [{ ...block, blocks: expandCodeCallouts(block.blocks) }];
+  if ('blocks' in block && block.blocks) return [{ ...block, blocks: expandCodeCallouts(block.blocks) }];
   if (block.type === 'list') {
     return [{ ...block, items: block.items.map((item) => ({ ...item, blocks: expandCodeCallouts(item.blocks) })) }];
   }

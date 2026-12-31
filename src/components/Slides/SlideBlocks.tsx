@@ -202,6 +202,7 @@ const INLINE_VIEWS: InlineHandlers<ReactNode> = {
   endnote: noteView,
   inlineImage: (inline) => <InlineImage asset={inline.asset} alt={inline.alt} />,
   citation: (inline) => `[${inline.key}]`,
+  indexTerm: (inline) => (inline.visible ? inline.primary : null),
 };
 
 function ListItems({ items }: { items: SafeListItem[] }) {
@@ -266,6 +267,7 @@ const BLOCK_VIEWS: BlockHandlers<ReactNode> = {
       <Blocks blocks={block.blocks} />
     </div>
   ),
+  discreteHeading: (block) => <div className="slide-subheading">{block.title}</div>,
   container: titledContainer,
   formal: titledContainer,
   documentPart: titledContainer,

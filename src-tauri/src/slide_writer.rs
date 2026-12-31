@@ -614,6 +614,13 @@ impl<'a> Writer<'a> {
                 ));
                 self.blocks(blocks, depth + 1)?;
             }
+            SafeBlock::DiscreteHeading { title, .. } => {
+                self.push(&format!(
+                    "#text(weight: \"bold\", size: {}pt)[{}]\n\n",
+                    self.theme.body_size * 1.1,
+                    text(title)
+                ));
+            }
             SafeBlock::Container { title, blocks, .. }
             | SafeBlock::Formal { title, blocks, .. }
             | SafeBlock::DocumentPart { title, blocks, .. } => {
@@ -919,6 +926,13 @@ impl<'a> Writer<'a> {
                 None => self.push(&text(alt)),
             },
             SafeInline::Citation { key } => self.push(&text(&format!("[{key}]"))),
+            SafeInline::IndexTerm {
+                primary, visible, ..
+            } => {
+                if *visible {
+                    self.push(&text(primary));
+                }
+            }
         }
         Ok(())
     }

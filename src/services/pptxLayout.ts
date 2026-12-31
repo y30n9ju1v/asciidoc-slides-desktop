@@ -107,6 +107,7 @@ const INLINE_RUNS: InlineHandlers<Run[], RunStyle> = {
   endnote: noteRun,
   inlineImage: (inline, style) => [{ text: inline.alt, ...style }],
   citation: (inline, style) => [{ text: `[${inline.key}]`, ...style }],
+  indexTerm: (inline, style) => (inline.visible ? [{ text: inline.primary, ...style }] : []),
 };
 
 export function inlineRuns(inlines: SafeInline[], style: RunStyle = {}): Run[] {
@@ -162,6 +163,9 @@ const BLOCK_ELEMENTS: BlockHandlers<void, ElementContext> = {
   section: (block, { out, level }) => {
     pushParagraph(out, paragraphOf([{ text: block.title, bold: true }], level, { scale: 1.1 }));
     toElements(block.blocks, out, level);
+  },
+  discreteHeading: (block, { out, level }) => {
+    pushParagraph(out, paragraphOf([{ text: block.title, bold: true }], level, { scale: 1.1 }));
   },
   container: titledContainer,
   formal: titledContainer,
